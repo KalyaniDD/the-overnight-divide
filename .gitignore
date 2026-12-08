@@ -1,0 +1,14 @@
+# data from Alpaca is not redistributed: regenerate with notebooks/01_download_data.ipynb
+data/*.csv
+*.csv.gz
+# live-trading logs
+orders_*.csv
+live_fills.csv
+# caches and environments
+results/cache/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.env
+.DS_Store
