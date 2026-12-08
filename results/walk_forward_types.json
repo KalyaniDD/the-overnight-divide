@@ -1,0 +1,22 @@
+{
+ "Rolling 2-year (base)": {
+  "sharpe": 0.9336,
+  "ann_return": 0.1708,
+  "max_drawdown": 0.1694
+ },
+ "Anchored (all history)": {
+  "sharpe": 1.112,
+  "ann_return": 0.2101,
+  "max_drawdown": 0.1423
+ },
+ "Rolling 1-year": {
+  "sharpe": 0.1752,
+  "ann_return": 0.0295,
+  "max_drawdown": 0.423
+ },
+ "Rolling 2-year, re-fit every 3 months": {
+  "sharpe": 0.9673,
+  "ann_return": 0.182,
+  "max_drawdown": 0.17
+ }
+}

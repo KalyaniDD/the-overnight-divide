@@ -1,0 +1,6 @@
+alpaca-py>=0.30
+pandas>=2.0
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+cvxpy>=1.4  # optional: the optimiser falls back to SciPy HiGHS
