@@ -12,6 +12,13 @@ on:
   schedule:
     - cron: "40 14 * * 1-5"   # day leg
     - cron: "20 20 * * 1-5"   # night leg
+  
+    - cron: "5 15 * * 1-5"    # day leg backup 10:05 am ET
+    - cron: "30 15 * * 1-5"   # day leg backup 10:30 am ET
+    - cron: "5 20 * * 1-5"    # night leg 3:05 pm ET
+   
+    - cron: "35 20 * * 1-5"   # night leg backup 3:35 pm ET
+ 
   workflow_dispatch: {}       # "Run workflow" button for manual runs
 
 jobs:
