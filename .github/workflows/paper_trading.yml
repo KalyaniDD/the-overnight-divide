@@ -1,0 +1,47 @@
+# Runs The Overnight Divide paper trader automatically on Alpaca.
+# Times are UTC. US Eastern Standard Time (Nov-Mar) = UTC-5:
+#   day leg   14:40 UTC = 9:40 am ET   (script accepts 9:30-11:00 ET)
+#   night leg 20:20 UTC = 3:20 pm ET   (script accepts 3:00-3:55 pm ET)
+# When daylight saving starts (2nd Sunday of March) change 14:40 -> 13:40 and 20:20 -> 19:20.
+# GitHub may start scheduled runs some minutes late; the windows above leave room for that.
+# Holidays/weekends: the script checks Alpaca's market clock and only previews when closed.
+
+name: The Overnight Divide paper trading
+
+on:
+  schedule:
+    - cron: "40 14 * * 1-5"   # day leg
+    - cron: "20 20 * * 1-5"   # night leg
+  workflow_dispatch: {}       # "Run workflow" button for manual runs
+
+jobs:
+  trade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install packages
+        run: pip install alpaca-py pandas numpy scipy
+      - name: Run the trader
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          SUBMIT_ORDERS: ${{ vars.SUBMIT_ORDERS || 'false' }}
+        run: |
+          cd src
+          python live_trader.py
+          # Alpaca rejects a single order that flips a stock from long to short (or back), so the
+          # first run only closes those positions. Wait for the fills, then run again to open the
+          # new side and complete the target portfolio.
+          sleep 90
+          python live_trader.py
+      - name: Save the order log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orders-${{ github.run_id }}
+          path: src/orders_*.csv
+          if-no-files-found: ignore
